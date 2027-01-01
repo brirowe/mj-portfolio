@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MJ Lupardus</title>
+  <meta name="description" content="MJ Lupardus is a visual merchandiser and artist in Denver with 8 years of experience in fashion.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- little drawings that get reused around the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- makes clean shapes look hand painted -->
+      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="9"/>
+      </filter>
+      <symbol id="stroke" viewBox="0 0 300 24" preserveAspectRatio="none">
+        <path d="M4 13C48 5 92 9 140 6s104-5 156 0c-18 3-30 3-42 5 14 1 24 1 34 4-60-2-118 2-172 4-40 1-78 4-104 1 10-2 18-2 26-4-14 0-26 0-34-3z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- first page -->
+  <header class="sheet hero">
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#fashion">Fashion</a>
+      <a href="#drawings">Drawings</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="mj-lupardus-resume.pdf" target="_blank">Resume</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>MJ Lupardus</h1>
+        <svg class="stroke" aria-hidden="true"><use href="#stroke"/></svg>
+        <!-- mj: write your own one-liner here, then delete class="fill-in" -->
+        <p class="fill-in">One line about you goes here</p>
+        <a class="button" href="mj-lupardus-resume.pdf" target="_blank">See my resume</a>
+      </div>
+
+      <div class="collage">
+        <svg class="painting" viewBox="0 0 640 640" aria-hidden="true">
+          <g filter="url(#rough)">
+            <circle cx="330" cy="300" r="262" fill="#f0a028"/>
+            <path d="M330 38a262 262 0 0 1 188 444C560 350 500 180 330 38z" fill="#e0591f" opacity=".55"/>
+          </g>
+          <!-- disco balls on strings -->
+          <path d="M96 -400V400M22 -400V190M588 -400V60" stroke="#f1e4cd" stroke-width="2"/>
+          <image href="img/disco-orange.svg" x="-8" y="392" width="208" height="208"/>
+          <image href="img/disco-olive.svg" x="-22" y="182" width="88" height="88"/>
+          <image href="img/disco-burgundy.svg" x="528" y="52" width="120" height="120"/>
+        </svg>
+        <figure class="photo photo-big">
+          <img src="img/mj-mountains.jpg" width="960" height="1280" alt="MJ smiling over her shoulder in a bright floral hooded top, with mountains behind her">
+        </figure>
+        <figure class="photo photo-small">
+          <img src="img/mj-red-rocks.jpg" width="961" height="1280" alt="MJ in an orange beanie and burgundy puffer jacket among red rock cliffs">
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <div class="rings" aria-hidden="true"></div>
+
+  <!-- who am i -->
+  <section class="sheet about" id="about">
+    <div class="about-grid">
+      <div>
+        <h2>Who am I?</h2>
+        <!-- mj: write your own words in these two spots, then delete "fill-in" from each class -->
+        <p class="big fill-in">A sentence or two introducing yourself</p>
+        <p class="fill-in">A little more about you: your story, what you make, what inspires you</p>
+        <h3>What I care about</h3>
+        <ul class="loves">
+          <li>Queer people</li>
+          <li>The environment</li>
+          <li>Fashion</li>
+          <li>Good clothing</li>
+        </ul>
+      </div>
+      <figure class="photo"><img src="img/mj-arch.jpg" width="961" height="1280" loading="lazy" alt="MJ in an orange beanie and cream fleece looking out toward a sandstone arch"></figure>
+    </div>
+  </section>
+
+  <div class="rings" aria-hidden="true"></div>
+
+  <!-- fashion background -->
+  <section class="sheet fashion" id="fashion">
+    <div class="fashion-grid">
+      <div class="fashion-intro">
+        <h2>8 years in fashion</h2>
+        <p class="big">I started on the sales floor and worked my way up to running visual merchandising.</p>
+        <figure class="photo"><img src="img/mj-lakebed.jpg" width="961" height="1280" loading="lazy" alt="MJ in a rust sweatshirt, wide black pants and sunglasses under a deep blue sky"></figure>
+      </div>
+
+      <!-- the yellow line down the side is a measuring tape -->
+      <ol class="tape">
+        <li>
+          <p class="when">Feb 2020 to now</p>
+          <h3>Visual Merchandising Manager</h3>
+          <p class="where">Urban Outfitters</p>
+          <p>I lead a team of 7 managers and put together 6+ seasonal floor sets a year. I've also worked on exclusive launches with brands like Nike, UGG, Vans and Baggu.</p>
+        </li>
+        <li>
+          <p class="when">May 2019 to Feb 2020</p>
+          <h3>Department Manager, Women's and Accessories</h3>
+          <p class="where">Urban Outfitters</p>
+          <p>I ran two departments, from shipments and product placement to markdowns, and helped hire and train the team.</p>
+        </li>
+        <li>
+          <p class="when">Oct 2018 to May 2019</p>
+          <h3>Sales Associate</h3>
+          <p class="where">Urban Outfitters</p>
+          <p>I helped customers, kept displays looking clean and stayed on top of current trends.</p>
+        </li>
+        <li>
+          <p class="when">May 2018</p>
+          <h3>BS in Textile and Apparel Management</h3>
+          <p class="where">University of Missouri</p>
+          <p>My focus was product development, with a minor in fine art and business.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="rings" aria-hidden="true"></div>
+
+  <!-- drawings -->
+  <section class="sheet drawings" id="drawings">
+    <h2>Drawings</h2>
+    <div class="gallery">
+
+      <figure class="art">
+        <img src="img/art-girl-dinner.jpg" width="1280" height="1280" loading="lazy" alt="Drawing of a tattooed hand wearing silver rings, with an olive on each fingertip">
+        <figcaption>Girl Dinner</figcaption>
+      </figure>
+
+      <figure class="art">
+        <img src="img/art-elf-portrait.jpg" width="960" height="1280" loading="lazy" alt="Drawing of a pink and lilac elf with pointed ears, green eyes and a chain necklace">
+        <figcaption>Elf portrait</figcaption>
+      </figure>
+
+      <figure class="art">
+        <img src="img/art-sappic-tendencies.jpg" width="1280" height="1280" loading="lazy" alt="Two linked carabiners on pink paper with the words Sappic Tendencies in red lettering">
+        <figcaption>Sappic Tendencies</figcaption>
+      </figure>
+
+      <!-- to add a drawing:
+           1. put the picture in the img folder
+           2. copy the block below and paste it right above this note
+           3. change the file name, the alt text and the title
+
+      <figure class="art">
+        <img src="img/your-file-name.jpg" loading="lazy" alt="describe the drawing here">
+        <figcaption>title here</figcaption>
+      </figure>
+      -->
+
+      <!-- delete this line when you don't need it anymore -->
+      <p class="blank-page">More drawings coming soon</p>
+    </div>
+  </section>
+
+  <div class="rings" aria-hidden="true"></div>
+
+  <!-- skills -->
+  <section class="sheet skills" id="skills">
+    <h2>Skills</h2>
+    <div class="swatches">
+      <div class="swatch amber">
+        <h3>By hand</h3>
+        <ul>
+          <li>Sewing</li>
+          <li>Drawing</li>
+        </ul>
+      </div>
+      <div class="swatch burgundy">
+        <h3>Adobe</h3>
+        <ul>
+          <li>Lightroom</li>
+          <li>Photoshop</li>
+          <li>Illustrator</li>
+        </ul>
+      </div>
+      <div class="swatch cream">
+        <h3>Merchandising</h3>
+        <ul>
+          <li>Apparel merchandising</li>
+          <li>Product development</li>
+          <li>Product launches</li>
+          <li>Consumer insights and trends</li>
+          <li>Inventory analysis</li>
+        </ul>
+      </div>
+      <div class="swatch rust">
+        <h3>Data and office</h3>
+        <ul>
+          <li>Qlik and Qualtrics</li>
+          <li>Excel, Word and PowerPoint</li>
+          <li>Outlook and Teams</li>
+          <li>Google Sheets, Docs and Slides</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="rings" aria-hidden="true"></div>
+
+  <!-- contact -->
+  <footer class="sheet contact" id="contact">
+    <div class="contact-grid">
+      <div>
+        <h2>Contact</h2>
+        <!-- mj: write your own words here, then delete "fill-in" from the class -->
+        <p class="big fill-in">A short note inviting people to reach out</p>
+
+        <!-- swap YOUR_FORM_ID for the id formspree gives you -->
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+
+          <!-- hidden box that catches spam bots -->
+          <input class="trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button class="button" type="submit">Send it</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+      <figure class="photo"><img src="img/mj-beach-standing.jpg" width="1280" height="961" loading="lazy" alt="MJ standing by the ocean at sunset in a striped shirt and bandana"></figure>
+    </div>
+  </footer>
+
+  <!-- paintbrush that takes you back to the top -->
+  <a class="to-top hidden" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 60 150" aria-hidden="true">
+      <path d="M30 3c4 14 17 24 16 42-1 10-7 15-16 15s-15-5-16-15C13 27 27 20 30 3z" fill="#f0a028"/>
+      <path d="M30 3c4 14 17 24 16 42-1 10-7 15-16 15 8-12 8-34 0-57z" fill="#e0591f"/>
+      <path d="M17 56h26l-3 28H20z" fill="#d9cdb8"/>
+      <path d="M18 65h24M19 74h22" stroke="#7d7263" stroke-width="2"/>
+      <path d="M20 84h20c4 18-4 40-6 58-1 6-7 6-8 0-2-18-10-40-6-58z" fill="#7a1f31"/>
+      <path d="M34 86c3 18-2 36-4 56" stroke="#f1e4cd" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>
+    </svg>
+    <span>Top</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
