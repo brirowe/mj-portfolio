@@ -47,12 +47,25 @@ p { margin: 0 0 18px; max-width: 60ch; }
 .sheet {
   position: relative;
   padding: clamp(64px, 7vw, 104px) max(clamp(20px, 5vw, 80px), calc(50% - 600px));
-  background: url("img/grain.png"), var(--paper);
+  background: url("img/grain.png"), url("img/texture-canvas.jpg") 0 0 / 320px, var(--paper);
   border-radius: 12px;
 }
-.fashion { background: url("img/grain.png"), var(--burgundy); }
-.skills { background: url("img/grain.png"), var(--olive); }
-.contact { background: url("img/grain.png"), var(--rust); }
+/* each page is a different fabric (the drawings page is canvas) */
+.hero { background: url("img/texture-denim.jpg") 0 0 / 320px, var(--paper); }
+.about { background: url("img/texture-fur.jpg") 0 0 / 450px, var(--paper); }
+.fashion { background: url("img/texture-corduroy.jpg") 0 0 / 288px, var(--burgundy); }
+.skills { background: url("img/texture-quilted.jpg") 0 0 / 280px, var(--olive); }
+.contact { background: url("img/texture-knit.jpg") 0 0 / 320px, var(--rust); }
+
+/* gold stitching around the denim */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed #f0a02899;
+  border-radius: 8px;
+  pointer-events: none;
+}
 
 /* metal rings that hold the pages together */
 .rings {
@@ -110,13 +123,13 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
 .loves { display: flex; flex-wrap: wrap; gap: 14px; }
 .loves li {
   padding: 10px 20px 8px;
-  font: 400 clamp(24px, 2.6vw, 34px)/1.1 var(--header-font);
+  font: 400 clamp(21px, 2vw, 27px)/1.15 var(--header-font);
   background: var(--burgundy);
   border-radius: 30px 14px 26px 18px / 16px 28px 14px 30px;
 }
-.loves li:nth-child(2) { background: #555a26; }
-.loves li:nth-child(3) { background: #a63f14; }
-.loves li:nth-child(4) { background: var(--amber); color: #241008; }
+.loves li:nth-child(4n + 2) { background: #555a26; }
+.loves li:nth-child(4n + 3) { background: #a63f14; }
+.loves li:nth-child(4n + 4) { background: var(--amber); color: #241008; }
 .about .photo { width: 100%; max-width: 440px; justify-self: center; transform: rotate(-2.5deg); }
 
 /* fashion */
@@ -147,7 +160,9 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
 }
 
 /* skills look like fabric swatches with zigzag edges */
-.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.swatch { grid-column: span 2; }
+.swatch:nth-child(n + 4) { grid-column: span 3; }
 .swatch {
   --z: 14px;
   padding: 38px 28px 34px;
@@ -163,6 +178,7 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
 .swatch h3 { font-size: 28px; margin-bottom: 14px; }
 .swatch li { line-height: 1.35; margin-bottom: 9px; }
 .amber { background: repeating-linear-gradient(45deg, #0000 0 10px, #e0591f3d 10px 20px), var(--amber); color: #241008; }
+.sage { background: radial-gradient(circle, #383b1b40 0 2.5px, #0000 3px) 0 0 / 14px 14px, #a9ab57; color: #1f200c; }
 .burgundy { background: repeating-linear-gradient(90deg, #0000 0 12px, #0003 12px 14px), #6d1d30; }
 .cream { background: repeating-linear-gradient(0deg, #0000 0 11px, #85300f24 11px 13px), repeating-linear-gradient(90deg, #0000 0 11px, #85300f24 11px 13px), var(--ink); color: #2b1512; }
 .rust { background: repeating-linear-gradient(-45deg, #0000 0 6px, #0000001f 6px 8px), #9c3b12; }
@@ -215,6 +231,8 @@ button:disabled { opacity: .6; cursor: default; }
   /* shorter strings so they don't cross the menu */
   .painting { clip-path: inset(0 -40px); }
   .swatches { grid-template-columns: 1fr 1fr; }
+  .swatch, .swatch:nth-child(n + 4) { grid-column: auto; }
+  .swatch:last-child { grid-column: 1 / -1; }
   .about-grid, .fashion-grid, .contact-grid { grid-template-columns: 1fr; }
   .contact .photo, form { width: 100%; max-width: 600px; margin: 0 auto; }
   .fashion-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: center; }
