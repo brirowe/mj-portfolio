@@ -271,10 +271,21 @@ button:disabled { opacity: .6; cursor: default; }
   .hero-grid { grid-template-columns: 1fr; gap: 34px; margin-top: 26px; }
   .collage { justify-self: center; }
 
-  /* menu turns into easy-to-tap buttons */
-  nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 16px; }
-  nav a:last-child { grid-column: span 2; }
-  nav a { padding: 10px 2px 8px; text-align: center; background: #120a0acc; border: 1px solid #f1e4cd59; border-radius: 16px 12px 18px 11px; }
+  /* menu is two centered rows with a stitched line under it */
+  nav {
+    justify-content: center;
+    gap: 0 16px;
+    max-width: 336px;
+    margin: 0 auto;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #f0a02899;
+  }
+  nav a { padding: 10px 0; font: 18px/24px var(--header-font); }
+
+  /* center the titles and the interests */
+  h2, .about h3 { text-align: center; }
+  .loves { justify-content: center; }
+  .loves li { text-align: center; }
 
   /* title and button fill the screen */
   .hero-text { text-align: center; }
