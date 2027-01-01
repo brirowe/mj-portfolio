@@ -14,6 +14,7 @@
   --orange: #e0591f;
   --amber: #f0a028;
   --gold: #d6951f;
+  --green: #20392e;
   --header-font: "New Rocker", "Rockwell", serif;
   --body-font: "Kalam", "Segoe Print", "Bradley Hand", cursive;
 }
@@ -55,6 +56,7 @@ p { margin: 0 0 18px; max-width: 60ch; }
 .hero { background: url("img/texture-denim.jpg") 0 0 / 320px, var(--paper); }
 .about { background: url("img/texture-fur.jpg") 0 0 / 450px, var(--paper); }
 .fashion { background: url("img/texture-corduroy.jpg") 0 0 / 288px, var(--burgundy); }
+.portfolio { background: url("img/texture-velvet.jpg") 0 0 / 420px, var(--green); }
 .drawings { background: url("img/texture-canvas.jpg") 0 0 / 320px, var(--gold); color: #241008; }
 .skills { background: url("img/texture-quilted.jpg") 0 0 / 280px, var(--olive); }
 .contact { background: url("img/texture-knit.jpg") 0 0 / 320px, var(--rust); }
@@ -80,7 +82,7 @@ p { margin: 0 0 18px; max-width: 60ch; }
 
 /* first page */
 .hero { padding-top: 24px; overflow: hidden; }
-nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.4vw, 32px); }
+nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.9vw, 30px); }
 nav a { padding: 10px 0; text-decoration: none; }
 nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offset: 6px; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; margin-top: 16px; }
@@ -149,6 +151,17 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
 .tape h3 { font-size: clamp(25px, 2.4vw, 32px); margin: 2px 0 6px; }
 .when { color: var(--amber); font-weight: 700; }
 .tape .where { font-weight: 700; margin-bottom: 6px; }
+
+/* portfolio */
+.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 34px; padding-top: 12px; }
+.work { color: #241008; }
+.work:nth-child(3n + 1) { transform: rotate(-1.5deg); }
+.work:nth-child(3n + 2) { transform: rotate(1deg); }
+.work:nth-child(3n + 2)::before { background-image: url("img/pin-gold.svg"); }
+.work:nth-child(3n)::before { background-image: url("img/pin-orange.svg"); }
+.work img, .empty { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.empty { display: grid; place-items: center; padding: 20px; text-align: center; background: #dccbae; border: 2px dashed #24100880; font-size: 20px; }
+.work figcaption { padding: 12px 4px 4px; font-size: 21px; font-weight: 700; line-height: 1.3; text-align: center; }
 
 /* drawings */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
@@ -234,10 +247,12 @@ button:disabled { opacity: .6; cursor: default; }
 .to-top:hover svg { transform: translateY(-5px) rotate(-10deg); }
 .to-top.hidden { opacity: 0; visibility: hidden; }
 
+/* shorter disco ball strings so they don't cross the menu */
+@media (max-width: 1240px) {
+  .painting { clip-path: inset(0 -40px); }
+}
 /* tablets */
 @media (max-width: 960px) {
-  /* shorter strings so they don't cross the menu */
-  .painting { clip-path: inset(0 -40px); }
   .swatches { grid-template-columns: 1fr 1fr; }
   .swatch, .swatch:nth-child(n + 4) { grid-column: auto; }
   .swatch:last-child { grid-column: 1 / -1; }
@@ -256,9 +271,10 @@ button:disabled { opacity: .6; cursor: default; }
   .hero-grid { grid-template-columns: 1fr; gap: 34px; margin-top: 26px; }
   .collage { justify-self: center; }
 
-  /* menu turns into six easy-to-tap buttons */
-  nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  nav a { padding: 9px 4px 7px; text-align: center; background: #120a0acc; border: 1px solid #f1e4cd59; border-radius: 16px 12px 18px 11px; }
+  /* menu turns into easy-to-tap buttons */
+  nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 16px; }
+  nav a:last-child { grid-column: span 2; }
+  nav a { padding: 10px 2px 8px; text-align: center; background: #120a0acc; border: 1px solid #f1e4cd59; border-radius: 16px 12px 18px 11px; }
 
   /* title and button fill the screen */
   .hero-text { text-align: center; }
@@ -267,6 +283,8 @@ button:disabled { opacity: .6; cursor: default; }
   .hero-text p { max-width: 28ch; }
   .button { padding: 14px 32px 12px; font-size: 20px; }
 
+  .work-grid { grid-template-columns: 1fr; gap: 40px; max-width: 420px; margin: 0 auto; }
+  .work img, .empty { aspect-ratio: 4 / 3; }
   .gallery { grid-template-columns: 1fr; gap: 30px; max-width: 480px; margin: 0 auto; }
   .to-top { width: 48px; right: 8px; bottom: 10px; padding: 6px 0 3px; font-size: 13px; }
   .to-top svg { height: 46px; }
