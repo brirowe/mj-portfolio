@@ -210,7 +210,7 @@ textarea { resize: vertical; }
 button.button { justify-self: start; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .6; cursor: default; }
 #form-status { margin: 14px 0 0; font-weight: 700; }
-.contact .photo { transform: rotate(2deg); }
+.contact .photo { width: 100%; max-width: 440px; justify-self: center; transform: rotate(2deg); }
 
 /* paintbrush button */
 .to-top {
@@ -244,7 +244,6 @@ button:disabled { opacity: .6; cursor: default; }
   .swatch:nth-child(4) ul { columns: 1; }
   .about-grid, .fashion-grid, .contact-grid { grid-template-columns: 1fr; }
   form { max-width: 600px; }
-  .contact .photo { width: 100%; max-width: 600px; }
   .fashion-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: center; }
   .fashion-intro h2 { align-self: end; }
   .fashion-intro .big { align-self: start; }
@@ -274,7 +273,7 @@ button:disabled { opacity: .6; cursor: default; }
 }
 @media (max-width: 520px) {
   .fashion-intro { display: block; }
-  .fashion .photo, .about .photo { width: 88%; margin: 44px auto 0; }
+  .fashion .photo, .about .photo, .contact .photo { width: 88%; margin: 44px auto 0; }
   .swatches { grid-template-columns: 1fr; gap: 18px; }
   .swatch:last-child ul { columns: 1; }
 
