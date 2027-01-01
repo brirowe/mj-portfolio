@@ -13,6 +13,7 @@
   --rust: #85300f;
   --orange: #e0591f;
   --amber: #f0a028;
+  --gold: #d6951f;
   --header-font: "New Rocker", "Rockwell", serif;
   --body-font: "Kalam", "Segoe Print", "Bradley Hand", cursive;
 }
@@ -47,13 +48,14 @@ p { margin: 0 0 18px; max-width: 60ch; }
 .sheet {
   position: relative;
   padding: clamp(64px, 7vw, 104px) max(clamp(20px, 5vw, 80px), calc(50% - 600px));
-  background: url("img/grain.png"), url("img/texture-canvas.jpg") 0 0 / 320px, var(--paper);
+  background: var(--paper);
   border-radius: 12px;
 }
-/* each page is a different fabric (the drawings page is canvas) */
+/* each page is a different fabric */
 .hero { background: url("img/texture-denim.jpg") 0 0 / 320px, var(--paper); }
 .about { background: url("img/texture-fur.jpg") 0 0 / 450px, var(--paper); }
 .fashion { background: url("img/texture-corduroy.jpg") 0 0 / 288px, var(--burgundy); }
+.drawings { background: url("img/texture-canvas.jpg") 0 0 / 320px, var(--gold); color: #241008; }
 .skills { background: url("img/texture-quilted.jpg") 0 0 / 280px, var(--olive); }
 .contact { background: url("img/texture-knit.jpg") 0 0 / 320px, var(--rust); }
 
@@ -73,7 +75,7 @@ p { margin: 0 0 18px; max-width: 60ch; }
   z-index: 2;
   height: 76px;
   margin: -33px 12px;
-  background: url("img/ring.svg") center / 46px 76px round no-repeat;
+  background: url("img/ring.svg") 0 0 / 46px 76px round no-repeat;
 }
 
 /* first page */
@@ -100,22 +102,23 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
 .collage .photo-big { position: absolute; width: 54%; left: 25%; top: 6%; transform: rotate(-3deg); }
 .collage .photo-small { position: absolute; width: 34%; right: 0; bottom: 3%; transform: rotate(5deg); }
 
-/* photos taped to the page */
+/* photos pinned to the page */
 .photo { position: relative; padding: 10px; background: var(--ink); box-shadow: 0 10px 22px #0007; }
 .photo img { width: 100%; }
 .photo::before {
   content: "";
   position: absolute;
   z-index: 1;
-  top: -14px;
-  left: 50%;
-  width: 92px;
-  height: 28px;
-  margin-left: -46px;
-  background: #a9ab57d9;
-  transform: rotate(-4deg);
+  top: -11px;
+  left: calc(50% - 22px);
+  width: 48px;
+  height: 48px;
+  background: url("img/pin-olive.svg") center / contain no-repeat;
 }
-.photo-small::before { width: 64px; margin-left: -32px; background: #a83a4dd9; }
+/* pick a pin color for each photo */
+.photo-small::before { background-image: url("img/pin-red.svg"); }
+.about .photo::before { background-image: url("img/pin-orange.svg"); }
+.fashion .photo::before { background-image: url("img/pin-gold.svg"); }
 
 /* who am i */
 .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
@@ -135,27 +138,31 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
 /* fashion */
 .fashion-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
 .fashion .photo { width: min(86%, 380px); margin-top: 40px; transform: rotate(-2deg); }
-.fashion .photo::before { background: #f0a028d9; }
-.tape { padding-left: 78px; background: url("img/tape.svg") 0 0 / 46px 120px repeat-y; }
-.tape li { padding: 14px 0 26px; }
-.tape li:last-child { padding-bottom: 6px; }
+.bubble { padding: 18px 24px 16px; background: #1d070ce6; border-radius: 26px 18px 28px 16px / 18px 28px 16px 26px; }
+.tape {
+  display: grid;
+  gap: 18px;
+  padding: 6px 0 6px 70px;
+  background: url("img/tape.svg") 0 0 / 46px 120px repeat-y;
+}
 .tape p { margin: 0; }
-.tape h3 { font-size: clamp(26px, 2.6vw, 34px); margin: 2px 0 6px; }
+.tape h3 { font-size: clamp(25px, 2.4vw, 32px); margin: 2px 0 6px; }
 .when { color: var(--amber); font-weight: 700; }
 .tape .where { font-weight: 700; margin-bottom: 6px; }
 
 /* drawings */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
-.art img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid #f1e4cd40; }
-.art figcaption { margin-top: 12px; font-size: 20px; text-align: center; }
+.art img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 3px solid #241008; }
+.art figcaption { margin-top: 12px; font-size: 21px; font-weight: 700; text-align: center; }
 .blank-page {
   grid-column: 1 / -1;
   max-width: none;
   margin: 0;
   padding: 34px 20px;
-  border: 2px dashed #f1e4cd80;
+  border: 2px dashed #241008b3;
   border-radius: 16px 28px 14px 24px;
   font-size: 22px;
+  font-weight: 700;
   text-align: center;
 }
 
@@ -165,7 +172,7 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
 .swatch:nth-child(n + 4) { grid-column: span 3; }
 .swatch {
   --z: 14px;
-  padding: 38px 28px 34px;
+  padding: 42px 32px 34px;
   position: relative;
   -webkit-mask:
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--z) 51% repeat-x,
@@ -174,14 +181,15 @@ nav a:hover { text-decoration: underline wavy var(--amber); text-underline-offse
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--z) 51% repeat-x,
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--z) 51% repeat-x;
 }
-.swatch::after { content: ""; position: absolute; inset: 18px 10px; border: 2px dashed currentColor; opacity: .55; pointer-events: none; }
-.swatch h3 { font-size: 28px; margin-bottom: 14px; }
-.swatch li { line-height: 1.35; margin-bottom: 9px; }
-.amber { background: repeating-linear-gradient(45deg, #0000 0 10px, #e0591f3d 10px 20px), var(--amber); color: #241008; }
-.sage { background: radial-gradient(circle, #383b1b40 0 2.5px, #0000 3px) 0 0 / 14px 14px, #a9ab57; color: #1f200c; }
-.burgundy { background: repeating-linear-gradient(90deg, #0000 0 12px, #0003 12px 14px), #6d1d30; }
-.cream { background: repeating-linear-gradient(0deg, #0000 0 11px, #85300f24 11px 13px), repeating-linear-gradient(90deg, #0000 0 11px, #85300f24 11px 13px), var(--ink); color: #2b1512; }
-.rust { background: repeating-linear-gradient(-45deg, #0000 0 6px, #0000001f 6px 8px), #9c3b12; }
+.swatch::after { content: ""; position: absolute; inset: 17px 9px; border: 2px dashed currentColor; opacity: .4; pointer-events: none; }
+.swatch h3 { font-size: 32px; margin-bottom: 14px; }
+.swatch li { font-size: 20px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; break-inside: avoid; }
+.swatch:nth-child(n + 4) ul { columns: 2; column-gap: 24px; }
+.amber { background: var(--amber); color: #241008; }
+.sage { background: #b3b563; color: #1f200c; }
+.burgundy { background: #641a2c; }
+.cream { background: var(--ink); color: #2b1512; }
+.rust { background: #8f3511; }
 
 /* contact */
 .contact-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
@@ -233,8 +241,10 @@ button:disabled { opacity: .6; cursor: default; }
   .swatches { grid-template-columns: 1fr 1fr; }
   .swatch, .swatch:nth-child(n + 4) { grid-column: auto; }
   .swatch:last-child { grid-column: 1 / -1; }
+  .swatch:nth-child(4) ul { columns: 1; }
   .about-grid, .fashion-grid, .contact-grid { grid-template-columns: 1fr; }
-  .contact .photo, form { width: 100%; max-width: 600px; margin: 0 auto; }
+  form { max-width: 600px; }
+  .contact .photo { width: 100%; max-width: 600px; }
   .fashion-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: center; }
   .fashion-intro h2 { align-self: end; }
   .fashion-intro .big { align-self: start; }
@@ -242,17 +252,36 @@ button:disabled { opacity: .6; cursor: default; }
 }
 /* phones */
 @media (max-width: 720px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .sheet { padding-top: 60px; padding-bottom: 64px; }
+  .hero { padding-top: 26px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 34px; margin-top: 26px; }
   .collage { justify-self: center; }
-  .gallery { grid-template-columns: 1fr; }
-  .to-top { width: 52px; }
-  .to-top svg { height: 58px; }
+
+  /* menu turns into six easy-to-tap buttons */
+  nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  nav a { padding: 9px 4px 7px; text-align: center; background: #120a0acc; border: 1px solid #f1e4cd59; border-radius: 16px 12px 18px 11px; }
+
+  /* title and button fill the screen */
+  .hero-text { text-align: center; }
+  h1 { font-size: clamp(50px, 16vw, 104px); }
+  .stroke, .hero-text p { margin-left: auto; margin-right: auto; }
+  .hero-text p { max-width: 28ch; }
+  .button { padding: 14px 32px 12px; font-size: 20px; }
+
+  .gallery { grid-template-columns: 1fr; gap: 30px; max-width: 480px; margin: 0 auto; }
+  .to-top { width: 48px; right: 8px; bottom: 10px; padding: 6px 0 3px; font-size: 13px; }
+  .to-top svg { height: 46px; }
 }
 @media (max-width: 520px) {
   .fashion-intro { display: block; }
-  .fashion .photo { width: 86%; margin-top: 36px; }
-  .swatches { grid-template-columns: 1fr; }
-  .tape { padding-left: 62px; }
+  .fashion .photo, .about .photo { width: 88%; margin: 44px auto 0; }
+  .swatches { grid-template-columns: 1fr; gap: 18px; }
+  .swatch:last-child ul { columns: 1; }
+
+  /* thinner measuring tape so the words get more room */
+  .tape { padding-left: 34px; background-size: 24px 62px; }
+  .bubble { padding: 16px 18px 14px; }
+  button.button { width: 100%; }
 }
 /* less movement for people who ask for it */
 @media (prefers-reduced-motion: reduce) {
