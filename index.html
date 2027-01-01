@@ -28,7 +28,7 @@
   <header class="sheet hero">
     <nav aria-label="Main">
       <a href="#about">About</a>
-      <a href="#fashion">Fashion</a>
+      <a href="#experience">Experience</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#drawings">Drawings</a>
       <a href="#skills">Skills</a>
@@ -94,11 +94,12 @@
 
   <div class="rings" aria-hidden="true"></div>
 
-  <!-- fashion background -->
-  <section class="sheet fashion" id="fashion">
+  <!-- work experience -->
+  <section class="sheet fashion" id="experience">
     <div class="fashion-grid">
       <div class="fashion-intro">
-        <h2>8 years in fashion</h2>
+        <h2>Work experience</h2>
+        <h3>8 years in fashion</h3>
         <p class="big bubble">I started on the sales floor and worked my way up to running visual merchandising.</p>
         <figure class="photo"><img src="img/mj-headphones.jpg" width="886" height="1181" loading="lazy" alt="MJ in white headphones, sunglasses, a green top and black loafers"></figure>
       </div>
@@ -138,7 +139,8 @@
   <!-- portfolio of merchandising work -->
   <section class="sheet portfolio" id="portfolio">
     <h2>Portfolio</h2>
-    <div class="work-grid">
+    <!-- this row swipes sideways once the photos don't all fit -->
+    <div class="carousel" role="region" aria-label="Portfolio photos" tabindex="0">
 
       <figure class="photo work">
         <div class="empty">Photo goes here</div>
@@ -172,7 +174,8 @@
   <!-- drawings -->
   <section class="sheet drawings" id="drawings">
     <h2>Drawings</h2>
-    <div class="gallery">
+    <!-- this row swipes sideways once the drawings don't all fit -->
+    <div class="carousel" role="region" aria-label="Drawings" tabindex="0">
 
       <figure class="art">
         <img src="img/art-girl-dinner.jpg" width="1280" height="1280" loading="lazy" alt="Drawing of a tattooed hand wearing silver rings, with an olive on each fingertip">
@@ -199,10 +202,10 @@
         <figcaption>title here</figcaption>
       </figure>
       -->
-
-      <!-- delete this line when you don't need it anymore -->
-      <p class="blank-page">More drawings coming soon</p>
     </div>
+
+    <!-- delete this line when you don't need it anymore -->
+    <p class="blank-page">More drawings coming soon</p>
   </section>
 
   <div class="rings" aria-hidden="true"></div>
